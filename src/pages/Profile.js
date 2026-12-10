@@ -1,8 +1,8 @@
 import React, { Component } from 'react';
 import { Text, View, StyleSheet, Image, ImageBackground, TouchableOpacity, Button, Vibration } from 'react-native';
-import * as firebase from "firebase";
+import firebase from "../firebase";
 import Line from '../components/Line';
-import ModalDropdown from 'react-native-modal-dropdown';
+import ModalDropdown from '../components/ModalDropdown';
 
 export default class Profile extends Component {
   state = {

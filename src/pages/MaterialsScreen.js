@@ -1,6 +1,6 @@
 import React, { Component } from 'react';
 import { Text, View, StyleSheet, FlatList, TouchableOpacity, Linking} from 'react-native';
-import Icon from 'react-native-vector-icons/FontAwesome';
+import { FontAwesome } from '@expo/vector-icons';
 
 export default class MaterialsScreen extends Component {
 
@@ -21,7 +21,7 @@ export default class MaterialsScreen extends Component {
 
           <View style={{ position: 'absolute', right: 0, marginTop: 35, marginRight: 10 }} >
 
-            <Icon name="angle-right" size={24} color="#C8C7CC" />
+            <FontAwesome name="angle-right" size={24} color="#C8C7CC" />
 
           </View>
 

@@ -1,6 +1,6 @@
-import React from 'react';
-import { createAppContainer, createSwitchNavigator } from 'react-navigation';
-import { createStackNavigator } from 'react-navigation-stack';
+import React, { useEffect, useState } from 'react';
+import { NavigationContainer } from '@react-navigation/native';
+import { createNativeStackNavigator } from '@react-navigation/native-stack';
 
 import LoadingScreen from "./src/pages/LoadingScreen";
 import LoginScreen from "./src/pages/LoginScreen";
@@ -10,7 +10,7 @@ import MaterialsScreen from "./src/pages/MaterialsScreen";
 import Profile from "./src/pages/Profile";
 import ForgetPassword from "./src/pages/ForgetPassword";
 
-import * as firebase from 'firebase';
+import firebase from './src/firebase';
 
 var firebaseConfig = {
   apiKey: "REDACTED",
@@ -22,65 +22,54 @@ var firebaseConfig = {
   appId: "1:752055305764:web:19e8c3a3958bc7048b3ab1"
 };
 
-firebase.initializeApp(firebaseConfig)
+if (!firebase.apps.length) {
+  firebase.initializeApp(firebaseConfig);
+}
 
-const AppStack = createStackNavigator({
-  Home: {
-    screen: HomeScreen,
-    navigationOptions: {
-      header: null,
-    }
+const Stack = createNativeStackNavigator();
+const AuthStackNav = createNativeStackNavigator();
+
+// Equivalent of the old react-navigation v4 AuthStack.
+function AuthStack() {
+  return (
+    <AuthStackNav.Navigator screenOptions={{ headerShown: false }}>
+      <AuthStackNav.Screen name="Login" component={LoginScreen} />
+      <AuthStackNav.Screen name="ForgetPassword" component={ForgetPassword} />
+      <AuthStackNav.Screen name="Register" component={RegisterScreen} />
+      <AuthStackNav.Screen name="Materials" component={MaterialsScreen} />
+      <AuthStackNav.Screen name="Profile" component={Profile} />
+    </AuthStackNav.Navigator>
+  );
+}
+
+// React Navigation v5+ removed the switch navigator; its behaviour
+// (Loading -> App when signed in, Loading -> Auth when signed out) is
+// reproduced by switching the root stack on Firebase auth state.
+export default function App() {
+  const [initializing, setInitializing] = useState(true);
+  const [user, setUser] = useState(null);
+
+  useEffect(() => {
+    const unsubscribe = firebase.auth().onAuthStateChanged(u => {
+      setUser(u);
+      setInitializing(false);
+    });
+    return unsubscribe;
+  }, []);
+
+  if (initializing) {
+    return <LoadingScreen />;
   }
 
-});
-
-const AuthStack = createStackNavigator({
-  Login: {
-    screen: LoginScreen,
-    navigationOptions: {
-      header: null,
-
-    }
-  },
-
-  ForgetPassword: {
-    screen: ForgetPassword,
-    navigationOptions: {
-      header: null,
-
-    }
-  },
-
-  Register: {
-    screen: RegisterScreen,
-    navigationOptions: {
-      header: null,
-    }
-  },
-
-  Materials: {
-    screen: MaterialsScreen,
-    navigationOptions: {
-      header: null,
-    }
-  },
-
-  Profile: {
-    screen: Profile,
-    navigationOptions: {
-      header: null,
-    }
-  }
-
-});
-
-export default createAppContainer(
-  createSwitchNavigator({
-    Loading: LoadingScreen,
-    App: AppStack,
-    Auth: AuthStack
-  }, {
-    headerMode: 'none',
-    initialRouteName: "Loading"
-  })
-);
+  return (
+    <NavigationContainer>
+      <Stack.Navigator screenOptions={{ headerShown: false }}>
+        {user ? (
+          <Stack.Screen name="App" component={HomeScreen} />
+        ) : (
+          <Stack.Screen name="Auth" component={AuthStack} />
+        )}
+      </Stack.Navigator>
+    </NavigationContainer>
+  );
+}

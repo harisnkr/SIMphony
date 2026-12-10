@@ -1,14 +1,10 @@
 import React from "react";
 import { View, Text, StyleSheet, ActivityIndicator } from "react-native";
-import * as firebase from "firebase";
 
+// Shown by App.js while Firebase auth state is being resolved; App.js
+// then switches to the App or Auth stack (the old switch-navigator
+// behaviour), so this screen no longer navigates itself.
 export default class LoadingScreen extends React.Component {
-    componentDidMount() {
-        firebase.auth().onAuthStateChanged(user => {
-            this.props.navigation.navigate(user ? "App" : "Auth");
-        });
-    }
-
     render() {
         return (
             <View style={styles.container}>

@@ -1,6 +1,6 @@
 import React from "react";
 import { View, Text, StyleSheet, TouchableOpacity } from "react-native";
-import * as firebase from "firebase";
+import firebase from "../firebase";
 import NewCalendar from '../components/NewCalendar';
 
 export default class PTimetable extends React.Component {
