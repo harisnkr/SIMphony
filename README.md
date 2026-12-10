@@ -1,4 +1,7 @@
 # SIMphony
+
+> **Status: Abandoned** — This project is no longer maintained. It was a 2020 experiment reimagining SIMConnect for mobile with React Native and Expo, and remains public as a reference only. Dependencies were last security-patched in Dec 2026 via a migration from Expo SDK 35 to Expo SDK 58.
+
  [SIMConnect](https://simconnect.simge.edu.sg/), reimagined for mobile. 
 
 Built using [React Native](https://reactnative.dev/) and [Expo](https://expo.io/).
